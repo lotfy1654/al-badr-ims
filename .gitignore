@@ -11,5 +11,3 @@ staticfiles/
 server.*.log
 .vercel/
 al_badr_sqlite_data.json
-
-.vercel
