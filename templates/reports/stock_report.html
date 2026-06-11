@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold">{% trans "Stock Report" %}</h1>
+<div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+  <table class="min-w-full text-center text-sm">
+    <thead class="bg-slate-100"><tr><th class="p-3">{% trans "Product" %}</th><th class="p-3">{% trans "Qty" %}</th><th class="p-3">{% trans "Purchase" %}</th><th class="p-3">{% trans "Sale" %}</th><th class="p-3">{% trans "Value" %}</th></tr></thead>
+    <tbody>{% for product in products %}<tr class="border-t"><td class="p-3">{{ product.name }}</td><td class="p-3">{{ product.current_stock }}</td><td class="p-3">{{ product.purchase_price }}</td><td class="p-3">{{ product.sale_price }}</td><td class="p-3">{{ product.stock_value }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

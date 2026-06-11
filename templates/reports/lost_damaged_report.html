@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold">{% trans "Lost & Damaged Report" %}</h1>
+<div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+  <table class="min-w-full text-center text-sm">
+    <thead class="bg-slate-100"><tr><th class="p-3">{% trans "Date" %}</th><th class="p-3">{% trans "Product" %}</th><th class="p-3">{% trans "Type" %}</th><th class="p-3">{% trans "Qty" %}</th><th class="p-3">{% trans "User" %}</th><th class="p-3">{% trans "Notes" %}</th></tr></thead>
+    <tbody>{% for movement in movements %}<tr class="border-t"><td class="p-3">{{ movement.created_at }}</td><td class="p-3">{{ movement.product.name }}</td><td class="p-3">{{ movement.get_movement_type_display }}</td><td class="p-3">{{ movement.quantity }}</td><td class="p-3">{{ movement.created_by.username }}</td><td class="p-3">{{ movement.notes }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

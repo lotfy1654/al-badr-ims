@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold">{{ title }}</h1>
+<form method="post" class="space-y-6">
+  {% csrf_token %}
+  <section class="rounded-lg border border-slate-200 bg-white p-5">
+    {% if form.non_field_errors %}
+      <div class="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <div class="grid gap-4 md:grid-cols-2">
+      {% for field in form %}
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<p class="mt-1 text-sm text-red-600">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="rounded-lg border border-slate-200 bg-white p-5">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="text-lg font-semibold">{% trans "Items" %}</h2>
+      <button type="button" id="add-item-row" class="inline-flex items-center gap-2 rounded border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <span>{% trans "Add Item" %}</span>
+      </button>
+    </div>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}
+      <div class="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">{{ formset.non_form_errors }}</div>
+    {% endif %}
+    <div id="item-formset" class="space-y-3">
+      {% for item_form in formset %}
+        <div class="item-form-row rounded border border-slate-100 p-3">
+          <div class="grid gap-3 md:grid-cols-3">
+          {% for field in item_form.visible_fields %}
+            {% if field.name == 'DELETE' %}
+              <div class="hidden">{{ field }}</div>
+            {% else %}
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-600">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            </div>
+            {% endif %}
+          {% endfor %}
+          </div>
+          <div class="mt-3 flex justify-end">
+            <button type="button" class="remove-item-row inline-flex items-center gap-1 rounded border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18"></path>
+                <path d="M8 6V4h8v2"></path>
+                <path d="M19 6l-1 14H6L5 6"></path>
+              </svg>
+              <span>{% trans "Remove" %}</span>
+            </button>
+          </div>
+          {% for hidden in item_form.hidden_fields %}{{ hidden }}{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  <button class="rounded bg-slate-950 px-4 py-2 font-medium text-white hover:bg-slate-800">
+    {% if submit_label %}{{ submit_label }}{% else %}{% trans "Create Invoice" %}{% endif %}
+  </button>
+</form>
+<script>
+  (function () {
+    const container = document.getElementById('item-formset');
+    const addButton = document.getElementById('add-item-row');
+    const totalInput = document.getElementById('id_items-TOTAL_FORMS');
+    if (!container || !addButton || !totalInput) return;
+
+    function rows() {
+      return Array.from(container.querySelectorAll('.item-form-row')).filter((row) => row.style.display !== 'none');
+    }
+
+    function updateRemoveButtons() {
+      const visibleRows = rows();
+      visibleRows.forEach((row) => {
+        const removeButton = row.querySelector('.remove-item-row');
+        if (removeButton) removeButton.classList.toggle('hidden', visibleRows.length <= 1);
+      });
+    }
+
+    function clearRow(row) {
+      row.querySelectorAll('input, select, textarea').forEach((input) => {
+        if (input.type === 'hidden' || input.name.endsWith('-DELETE')) return;
+        input.value = '';
+      });
+      const deleteInput = row.querySelector('input[name$="-DELETE"]');
+      if (deleteInput) deleteInput.checked = false;
+    }
+
+    addButton.addEventListener('click', function () {
+      const currentCount = Number(totalInput.value);
+      const template = rows().at(-1);
+      const clone = template.cloneNode(true);
+      clone.innerHTML = clone.innerHTML.replaceAll(/items-\d+-/g, `items-${currentCount}-`);
+      clone.innerHTML = clone.innerHTML.replaceAll(/id_items-\d+-/g, `id_items-${currentCount}-`);
+      clone.style.display = '';
+      clearRow(clone);
+      container.appendChild(clone);
+      totalInput.value = currentCount + 1;
+      updateRemoveButtons();
+    });
+
+    container.addEventListener('click', function (event) {
+      const removeButton = event.target.closest('.remove-item-row');
+      if (!removeButton) return;
+      const visibleRows = rows();
+      if (visibleRows.length <= 1) return;
+      const row = removeButton.closest('.item-form-row');
+      const deleteInput = row.querySelector('input[name$="-DELETE"]');
+      if (deleteInput) {
+        deleteInput.checked = true;
+        row.style.display = 'none';
+      } else {
+        row.remove();
+        totalInput.value = container.querySelectorAll('.item-form-row').length;
+      }
+      updateRemoveButtons();
+    });
+
+    updateRemoveButtons();
+  })();
+</script>
+{% endblock %}

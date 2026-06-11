@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold">{% trans "Dashboard" %}</h1>
+<div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-5">
+  <div class="text-sm font-medium text-emerald-700">{% trans "Total Business Value" %}</div>
+  <div class="mt-1 text-3xl font-semibold text-emerald-950">{{ total_business_value }}</div>
+  <div class="mt-2 text-sm text-emerald-800">
+    {% trans "Stock Value" %}: {{ stock_value }} · {% trans "Total Money" %}: {{ total_money }} · {% trans "Customer Debts" %}: {{ customer_debts }}
+  </div>
+</div>
+<div class="grid gap-4 md:grid-cols-4">
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Products" %}</div><div class="text-2xl font-semibold">{{ total_products }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Customers" %}</div><div class="text-2xl font-semibold">{{ total_customers }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Suppliers" %}</div><div class="text-2xl font-semibold">{{ total_suppliers }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Stock Value" %}</div><div class="text-2xl font-semibold">{{ stock_value }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Purchases" %}</div><div class="text-2xl font-semibold">{{ total_purchases }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Sales" %}</div><div class="text-2xl font-semibold">{{ total_sales }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Expenses" %}</div><div class="text-2xl font-semibold">{{ total_expenses }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Customer Debts" %}</div><div class="text-2xl font-semibold">{{ customer_debts }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Supplier Debts" %}</div><div class="text-2xl font-semibold">{{ supplier_debts }}</div></div>
+</div>
+<h2 class="mb-3 mt-8 text-lg font-semibold">{% trans "Money Accounts" %}</h2>
+<div class="grid gap-4 md:grid-cols-4">
+  <div class="rounded-lg border border-slate-300 bg-slate-950 p-4 text-white"><div class="text-sm text-slate-300">{% trans "Total Money" %}</div><div class="text-2xl font-semibold">{{ total_money }}</div></div>
+  {% for account in money_accounts %}
+    <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{{ account.get_account_type_display }}</div><div class="font-semibold">{{ account.name }}</div><div class="mt-2 text-xl">{{ account.current_balance }}</div></div>
+  {% endfor %}
+</div>
+<h2 class="mb-3 mt-8 text-lg font-semibold">{% trans "Low Stock" %}</h2>
+<div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+  {% for product in low_stock %}
+    <div class="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 p-4 shadow-sm transition hover:shadow">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <div class="overflow-hidden">
+          <div class="truncate font-semibold text-slate-800" title="{{ product.name }}">{{ product.name }}</div>
+          <div class="text-xs text-red-600">{% trans "Minimum" %}: {{ product.minimum_stock }} {{ product.unit }}</div>
+        </div>
+      </div>
+      <div class="text-end">
+        <div class="text-sm font-bold text-red-700" dir="ltr">{{ product.current_stock }}</div>
+        <div class="text-xs font-medium text-slate-500" dir="ltr">{{ product.unit }}</div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-span-full rounded-lg border bg-white p-6 text-center text-slate-500">
+      {% trans "No low-stock products." %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

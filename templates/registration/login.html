@@ -1,0 +1,36 @@
+{% load i18n %}
+<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% trans "Login" %} - {% trans "Al Badr IMS" %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-900">
+  <div class="flex min-h-screen items-center justify-center px-4">
+    <form method="post" class="w-full max-w-sm rounded-lg bg-white p-6 shadow-xl">
+      {% csrf_token %}
+      <h1 class="mb-1 text-2xl font-semibold">Al Badr IMS</h1>
+      <p class="mb-6 text-sm text-slate-500">{% trans "Sign in to continue" %}</p>
+      {% if form.errors %}
+        <div class="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">{% trans "Invalid username or password." %}</div>
+      {% endif %}
+      <label class="mb-2 block text-sm font-medium">{% trans "Username" %}</label>
+      <input name="username" class="mb-4 w-full rounded border border-slate-300 px-3 py-2" autofocus>
+      <label class="mb-2 block text-sm font-medium">{% trans "Password" %}</label>
+      <input name="password" type="password" class="mb-6 w-full rounded border border-slate-300 px-3 py-2">
+      <button class="w-full rounded bg-slate-950 px-4 py-2 font-medium text-white hover:bg-slate-800">{% trans "Login" %}</button>
+    </form>
+    <form action="{% url 'set_language' %}" method="post" class="fixed top-4 {% if LANGUAGE_CODE == 'ar' %}left-4{% else %}right-4{% endif %}">
+      {% csrf_token %}
+      <input name="next" type="hidden" value="{{ request.get_full_path }}">
+      <input name="language" type="hidden" value="{% if LANGUAGE_CODE == 'ar' %}en{% else %}ar{% endif %}">
+      <button class="rounded bg-white px-4 py-2 text-sm font-medium shadow">
+        {% if LANGUAGE_CODE == 'ar' %}English{% else %}العربية{% endif %}
+      </button>
+    </form>
+  </div>
+</body>
+</html>

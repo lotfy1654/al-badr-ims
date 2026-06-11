@@ -1,0 +1,601 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Al Badr IMS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-09 00:00+0200\n"
+"PO-Revision-Date: 2026-06-09 00:00+0200\n"
+"Last-Translator: Codex\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Al Badr IMS"
+msgstr "نظام البدر لإدارة المخزون"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Products"
+msgstr "المنتجات"
+
+msgid "Product"
+msgstr "المنتج"
+
+msgid "Add Product"
+msgstr "إضافة منتج"
+
+msgid "Edit Product"
+msgstr "تعديل المنتج"
+
+msgid "Product saved successfully."
+msgstr "تم حفظ المنتج بنجاح."
+
+msgid "Product updated successfully."
+msgstr "تم تحديث المنتج بنجاح."
+
+msgid "Partners"
+msgstr "العملاء والموردون"
+
+msgid "Partner"
+msgstr "عميل/مورد"
+
+msgid "Add Partner"
+msgstr "إضافة عميل/مورد"
+
+msgid "Edit Partner"
+msgstr "تعديل عميل/مورد"
+
+msgid "Partner saved successfully."
+msgstr "تم حفظ العميل/المورد بنجاح."
+
+msgid "Partner updated successfully."
+msgstr "تم تحديث العميل/المورد بنجاح."
+
+msgid "Partner deleted successfully."
+msgstr "تم حذف العميل/المورد بنجاح."
+
+msgid "Partner could not be deleted because it is linked to other records. It has been deactivated instead."
+msgstr "لا يمكن حذف العميل/المورد لأنه مرتبط بسجلات أخرى. تم تعطيله بدلًا من ذلك."
+
+msgid "Delete Partner?"
+msgstr "حذف العميل/المورد؟"
+
+msgid "Delete this partner?"
+msgstr "هل تريد حذف هذا العميل/المورد؟"
+
+msgid "Purchases"
+msgstr "المشتريات"
+
+msgid "Purchase"
+msgstr "شراء"
+
+msgid "Add Purchase"
+msgstr "إضافة شراء"
+
+msgid "Add Purchase Invoice"
+msgstr "إضافة فاتورة شراء"
+
+msgid "Purchase Invoice"
+msgstr "فاتورة شراء"
+
+msgid "Purchase invoice created."
+msgstr "تم إنشاء فاتورة الشراء."
+
+msgid "Initial purchase payment"
+msgstr "دفعة شراء أولية"
+
+msgid "Sales"
+msgstr "المبيعات"
+
+msgid "Sale"
+msgstr "بيع"
+
+msgid "Add Sale"
+msgstr "إضافة بيع"
+
+msgid "Add Sale Invoice"
+msgstr "إضافة فاتورة بيع"
+
+msgid "Sale Invoice"
+msgstr "فاتورة بيع"
+
+msgid "Sale invoice created."
+msgstr "تم إنشاء فاتورة البيع."
+
+msgid "Initial sale payment"
+msgstr "دفعة بيع أولية"
+
+msgid "Customer Payments"
+msgstr "تحصيلات العملاء"
+
+msgid "Supplier Payments"
+msgstr "مدفوعات الموردين"
+
+msgid "Record Payment"
+msgstr "تسجيل دفعة"
+
+msgid "Add Payment"
+msgstr "إضافة دفعة"
+
+msgid "Add Customer Payment"
+msgstr "إضافة تحصيل عميل"
+
+msgid "Customer payment recorded."
+msgstr "تم تسجيل تحصيل العميل."
+
+msgid "Supplier payment recorded."
+msgstr "تم تسجيل دفعة المورد."
+
+msgid "Payment cannot exceed invoice remaining amount."
+msgstr "لا يمكن أن تتجاوز الدفعة المبلغ المتبقي من الفاتورة."
+
+msgid "Customer must match the selected sale invoice."
+msgstr "يجب أن يطابق العميل فاتورة البيع المختارة."
+
+msgid "Supplier must match the selected purchase invoice."
+msgstr "يجب أن يطابق المورد فاتورة الشراء المختارة."
+
+msgid "Money Accounts"
+msgstr "حسابات الأموال"
+
+msgid "Money Account"
+msgstr "حساب الأموال"
+
+msgid "Money Movements"
+msgstr "حركات الأموال"
+
+msgid "Add Money Account"
+msgstr "إضافة حساب أموال"
+
+msgid "Money account saved."
+msgstr "تم حفظ حساب الأموال."
+
+msgid "Money Transfer"
+msgstr "تحويل أموال"
+
+msgid "Money Adjustment"
+msgstr "تسوية أموال"
+
+msgid "Money adjustment recorded."
+msgstr "تم تسجيل تسوية الأموال."
+
+msgid "Transfer recorded."
+msgstr "تم تسجيل التحويل."
+
+msgid "Transfer accounts must be different."
+msgstr "يجب أن تكون حسابات التحويل مختلفة."
+
+msgid "Expenses"
+msgstr "المصروفات"
+
+msgid "Expense"
+msgstr "مصروف"
+
+msgid "Add Expense"
+msgstr "إضافة مصروف"
+
+msgid "Expense recorded."
+msgstr "تم تسجيل المصروف."
+
+msgid "Expense amount must be greater than zero."
+msgstr "يجب أن يكون مبلغ المصروف أكبر من صفر."
+
+msgid "Stock Movements"
+msgstr "حركات المخزون"
+
+msgid "Stock Adjustment"
+msgstr "تسوية المخزون"
+
+msgid "Stock adjustment recorded."
+msgstr "تم تسجيل تسوية المخزون."
+
+msgid "Stock Report"
+msgstr "تقرير المخزون"
+
+msgid "Debt Reports"
+msgstr "تقارير الديون"
+
+msgid "Profit Report"
+msgstr "تقرير الربح"
+
+msgid "Lost & Damaged Report"
+msgstr "تقرير الفاقد والتالف"
+
+msgid "Customer Debts"
+msgstr "ديون العملاء"
+
+msgid "Supplier Debts"
+msgstr "ديون الموردين"
+
+msgid "Low Stock"
+msgstr "مخزون منخفض"
+
+msgid "Total Money"
+msgstr "إجمالي الأموال"
+
+msgid "Total Sales"
+msgstr "إجمالي المبيعات"
+
+msgid "Stock Value"
+msgstr "قيمة المخزون"
+
+msgid "Approx Profit"
+msgstr "الربح التقريبي"
+
+msgid "COGS"
+msgstr "تكلفة البضاعة المباعة"
+
+msgid "Delivery Costs"
+msgstr "تكاليف التوصيل"
+
+msgid "Customers"
+msgstr "العملاء"
+
+msgid "Suppliers"
+msgstr "الموردون"
+
+msgid "Customer"
+msgstr "العميل"
+
+msgid "Supplier"
+msgstr "المورد"
+
+msgid "Both"
+msgstr "الاثنان"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Inactive"
+msgstr "غير نشط"
+
+msgid "Unit"
+msgstr "الوحدة"
+
+msgid "KG"
+msgstr "كجم"
+
+msgid "Liter"
+msgstr "لتر"
+
+msgid "Pieces"
+msgstr "قطع"
+
+msgid "Bag"
+msgstr "شيكارة"
+
+msgid "Box"
+msgstr "صندوق"
+
+msgid "Gallon"
+msgstr "جالون"
+
+msgid "Purchase Price"
+msgstr "سعر الشراء"
+
+msgid "Sale Price"
+msgstr "سعر البيع"
+
+msgid "Minimum Stock"
+msgstr "الحد الأدنى للمخزون"
+
+msgid "Minimum"
+msgstr "الحد الأدنى"
+
+msgid "Stock"
+msgstr "المخزون"
+
+msgid "Value"
+msgstr "القيمة"
+
+msgid "Qty"
+msgstr "الكمية"
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Partial"
+msgstr "جزئي"
+
+msgid "Unpaid"
+msgstr "غير مدفوع"
+
+msgid "Remaining"
+msgstr "المتبقي"
+
+msgid "Delivery Fee"
+msgstr "رسوم التوصيل"
+
+msgid "Delivery Cost"
+msgstr "تكلفة التوصيل"
+
+msgid "Delivery Cost Account"
+msgstr "حساب تكلفة التوصيل"
+
+msgid "Initial Paid Amount"
+msgstr "المبلغ المدفوع مبدئيًا"
+
+msgid "Initial Stock"
+msgstr "الكمية الابتدائية"
+
+msgid "Enter initial quantity if available."
+msgstr "أدخل الكمية الابتدائية إذا كانت متوفرة."
+
+msgid "Initial stock added during product creation."
+msgstr "تمت إضافة الكمية الابتدائية أثناء إنشاء المنتج."
+
+msgid "Initial payment cannot exceed invoice total."
+msgstr "لا يمكن أن يتجاوز الدفع المبدئي إجمالي الفاتورة."
+
+msgid "Choose a money account when an initial payment is entered."
+msgstr "اختر حساب أموال عند إدخال دفع مبدئي."
+
+msgid "Choose a money account for delivery cost."
+msgstr "اختر حساب أموال لتكلفة التوصيل."
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "Notes"
+msgstr "ملاحظات"
+
+msgid "Reason"
+msgstr "السبب"
+
+msgid "Recipient"
+msgstr "المستلم"
+
+msgid "Spent By"
+msgstr "سجل/صرف بواسطة"
+
+msgid "Amount"
+msgstr "المبلغ"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Account Type"
+msgstr "نوع الحساب"
+
+msgid "From Account"
+msgstr "من حساب"
+
+msgid "To Account"
+msgstr "إلى حساب"
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "Items"
+msgstr "الأصناف"
+
+msgid "Add Item"
+msgstr "إضافة صنف"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Invoice"
+msgstr "الفاتورة"
+
+msgid "Partner"
+msgstr "عميل/مورد"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Delete this product?"
+msgstr "هل تريد حذف هذا المنتج؟"
+
+msgid "Are you sure you want to delete this item?"
+msgstr "هل أنت متأكد أنك تريد حذف هذا العنصر؟"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Delete Product?"
+msgstr "حذف المنتج؟"
+
+msgid "Product deleted successfully."
+msgstr "تم حذف المنتج بنجاح."
+
+msgid "Product could not be deleted because it is linked to other records. It has been deactivated instead."
+msgstr "لا يمكن حذف المنتج لأنه مرتبط بسجلات أخرى. تم تعطيله بدلًا من ذلك."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Create Invoice"
+msgstr "إنشاء الفاتورة"
+
+msgid "Adjustment"
+msgstr "تسوية"
+
+msgid "Transfer"
+msgstr "تحويل"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Sign in to continue"
+msgstr "سجل الدخول للمتابعة"
+
+msgid "Invalid username or password."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة."
+
+msgid "Open navigation"
+msgstr "فتح القائمة"
+
+msgid "Close navigation"
+msgstr "إغلاق القائمة"
+
+msgid "Change language"
+msgstr "تغيير اللغة"
+
+msgid "No products yet."
+msgstr "لا توجد منتجات بعد."
+
+msgid "No partners yet."
+msgstr "لا يوجد عملاء أو موردون بعد."
+
+msgid "No purchases yet."
+msgstr "لا توجد مشتريات بعد."
+
+msgid "No sales yet."
+msgstr "لا توجد مبيعات بعد."
+
+msgid "No payments yet."
+msgstr "لا توجد مدفوعات بعد."
+
+msgid "No money accounts yet."
+msgstr "لا توجد حسابات أموال بعد."
+
+msgid "No money movements yet."
+msgstr "لا توجد حركات أموال بعد."
+
+msgid "No expenses yet."
+msgstr "لا توجد مصروفات بعد."
+
+msgid "No stock movements yet."
+msgstr "لا توجد حركات مخزون بعد."
+
+msgid "No low-stock products."
+msgstr "لا توجد منتجات منخفضة المخزون."
+
+msgid "No customer debts."
+msgstr "لا توجد ديون عملاء."
+
+msgid "No supplier debts."
+msgstr "لا توجد ديون موردين."
+
+msgid "Only admins can perform this action."
+msgstr "هذه العملية متاحة للمديرين فقط."
+
+msgid "Use a positive number; direction is based on movement type."
+msgstr "استخدم رقمًا موجبًا؛ اتجاه الحركة يحدد حسب نوع الحركة."
+
+msgid "Positive adds money; negative removes money."
+msgstr "الموجب يضيف أموالًا، والسالب يخصم أموالًا."
+
+msgid "Quantity cannot be zero."
+msgstr "لا يمكن أن تكون الكمية صفرًا."
+
+msgid "Amount cannot be zero."
+msgstr "لا يمكن أن يكون المبلغ صفرًا."
+
+msgid "Not enough stock for %(product)s. Available: %(stock)s."
+msgstr "المخزون غير كافٍ للمنتج %(product)s. المتاح: %(stock)s."
+
+msgid "Not enough money in %(account)s. Available: %(balance)s."
+msgstr "لا توجد أموال كافية في %(account)s. المتاح: %(balance)s."
+
+msgid "Admin"
+msgstr "مدير"
+
+msgid "Employee"
+msgstr "موظف"
+
+msgid "Cash"
+msgstr "كاش"
+
+msgid "Vodafone Cash"
+msgstr "فودافون كاش"
+
+msgid "InstaPay"
+msgstr "إنستاباي"
+
+msgid "Person Holder"
+msgstr "مع شخص"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "Customer Payment"
+msgstr "تحصيل عميل"
+
+msgid "Supplier Payment"
+msgstr "دفع لمورد"
+
+msgid "Transfer In"
+msgstr "تحويل وارد"
+
+msgid "Transfer Out"
+msgstr "تحويل صادر"
+
+msgid "Deposit"
+msgstr "إيداع"
+
+msgid "Withdrawal"
+msgstr "سحب"
+
+msgid "Lost"
+msgstr "فاقد"
+
+msgid "Damaged"
+msgstr "تالف"
+
+msgid "Return In"
+msgstr "مرتجع داخل"
+
+msgid "Return Out"
+msgstr "مرتجع خارج"
+m s g i d  
+ I n i t i a l   S t o c k  
+ m s g s t r  
+ 'DCEJ)  'D'(*/'&J)  ( 15J/  #HD  'DE/))  
+ m s g i d  
+ E n t e r   i n i t i a l   q u a n t i t y   i f   a v a i l a b l e .  
+ m s g s t r  
+ #/.D  'DCEJ)  'D'(*/'&J)  %0'  C'F*  E*HA1).  
+ 

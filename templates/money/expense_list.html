@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold">{% trans "Expenses" %}</h1>
+  <a href="{% url 'expense_create' %}" class="rounded bg-slate-950 px-4 py-2 text-sm font-medium text-white">{% trans "Add Expense" %}</a>
+</div>
+<div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+  <table class="min-w-full text-center text-sm">
+    <thead class="bg-slate-100">
+      <tr>
+        <th class="p-3">{% trans "Date" %}</th>
+        <th class="p-3">{% trans "Spent By" %}</th>
+        <th class="p-3">{% trans "Recipient" %}</th>
+        <th class="p-3">{% trans "Amount" %}</th>
+        <th class="p-3">{% trans "Reason" %}</th>
+        <th class="p-3">{% trans "Account" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for expense in expenses %}
+        <tr class="border-t">
+          <td class="p-3">{{ expense.created_at }}</td>
+          <td class="p-3">{{ expense.spent_by.username }}</td>
+          <td class="p-3">{{ expense.recipient_name }}</td>
+          <td class="p-3">{{ expense.amount }}</td>
+          <td class="p-3">{{ expense.reason }}</td>
+          <td class="p-3">{{ expense.money_account.name }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="p-4 text-slate-500">{% trans "No expenses yet." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

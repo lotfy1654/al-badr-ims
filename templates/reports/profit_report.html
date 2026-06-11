@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold">{% trans "Profit Report" %}</h1>
+<div class="grid gap-4 md:grid-cols-5">
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Total Sales" %}</div><div class="text-2xl font-semibold">{{ total_sales }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "COGS" %}</div><div class="text-2xl font-semibold">{{ cogs }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Delivery Costs" %}</div><div class="text-2xl font-semibold">{{ delivery_costs }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Expenses" %}</div><div class="text-2xl font-semibold">{{ expenses }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Approx Profit" %}</div><div class="text-2xl font-semibold">{{ profit }}</div></div>
+</div>
+{% endblock %}

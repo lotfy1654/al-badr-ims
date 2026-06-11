@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold">{% trans "Debt Reports" %}</h1>
+<div class="grid gap-6 lg:grid-cols-2">
+  <section class="rounded-lg border bg-white p-4">
+    <h2 class="mb-3 text-lg font-semibold">{% trans "Customer Debts" %}</h2>
+    {% for invoice in customer_debts %}
+      <div class="border-b py-2 last:border-b-0">{% trans "Sale" %} #{{ invoice.pk }} - {{ invoice.customer.name }}: {{ invoice.remaining_amount }}</div>
+    {% endfor %}
+    {% for debt in manual_customer_debts %}
+      <div class="border-b py-2 last:border-b-0">{% trans "Debt" %} #{{ debt.pk }} - {{ debt.customer.name }}: {{ debt.remaining_amount }}</div>
+    {% endfor %}
+    {% if not customer_debts and not manual_customer_debts %}<div class="text-slate-500">{% trans "No customer debts." %}</div>{% endif %}
+  </section>
+  <section class="rounded-lg border bg-white p-4">
+    <h2 class="mb-3 text-lg font-semibold">{% trans "Supplier Debts" %}</h2>
+    {% for invoice in supplier_debts %}
+      <div class="border-b py-2 last:border-b-0">{% trans "Purchase" %} #{{ invoice.pk }} - {{ invoice.supplier.name }}: {{ invoice.remaining_amount }}</div>
+    {% empty %}<div class="text-slate-500">{% trans "No supplier debts." %}</div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

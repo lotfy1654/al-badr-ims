@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-semibold">{% trans "Sale" %} #{{ invoice.pk }}</h1>
+  <div class="flex flex-wrap items-center gap-2">
+    <a class="table-action-btn" href="{% url 'sale_pdf' invoice.pk %}">
+      <svg class="table-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <path d="M7 10l5 5 5-5"></path>
+        <path d="M12 15V3"></path>
+      </svg>
+      <span>{% trans "Download PDF" %}</span>
+    </a>
+    {% if current_user_is_admin %}
+      <a class="table-action-btn" href="{% url 'sale_edit' invoice.pk %}">
+        <svg class="table-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span>{% trans "Edit" %}</span>
+      </a>
+      <form method="post" action="{% url 'sale_delete' invoice.pk %}" onsubmit="return confirm('{% trans "Delete this sale invoice?" %}')">
+        {% csrf_token %}
+        <button class="table-action-btn table-action-danger" type="submit">
+          <svg class="table-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4h8v2"></path>
+            <path d="M19 6l-1 14H6L5 6"></path>
+          </svg>
+          <span>{% trans "Delete" %}</span>
+        </button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+<div class="mb-6 grid gap-4 md:grid-cols-6">
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Customer" %}</div><div class="font-semibold">{{ invoice.customer.name }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Delivery Fee" %}</div><div class="font-semibold">{{ invoice.delivery_fee }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Delivery Cost" %}</div><div class="font-semibold">{{ invoice.delivery_cost }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Total" %}</div><div class="font-semibold">{{ invoice.total_amount }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Paid" %}</div><div class="font-semibold">{{ invoice.paid_amount }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Remaining" %}</div><div class="font-semibold">{{ invoice.remaining_amount }}</div></div>
+</div>
+<div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+  <table class="min-w-full text-center text-sm">
+    <thead class="bg-slate-100"><tr><th class="p-3">{% trans "Product" %}</th><th class="p-3">{% trans "Qty" %}</th><th class="p-3">{% trans "Unit Price" %}</th><th class="p-3">{% trans "Total" %}</th></tr></thead>
+    <tbody>{% for item in invoice.items.all %}<tr class="border-t"><td class="p-3">{{ item.product.name }}</td><td class="p-3">{{ item.quantity }}</td><td class="p-3">{{ item.unit_price }}</td><td class="p-3">{{ item.total_price }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,201 @@
+{% load i18n %}
+<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+{% with current_url=request.resolver_match.url_name %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans "Al Badr IMS" %}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input, select, textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.375rem; padding: 0.5rem 0.75rem; }
+    input[type="checkbox"] { width: auto; }
+    table th, table td { text-align: center; vertical-align: middle; }
+    .table-action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; border-radius: 0.375rem; border: 1px solid #cbd5e1; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 500; color: #334155; background: #fff; white-space: nowrap; }
+    .table-action-btn:hover { background: #f8fafc; }
+    .table-action-danger { border-color: #fecaca; color: #b91c1c; }
+    .table-action-danger:hover { background: #fef2f2; }
+    .table-action-icon { width: 1rem; height: 1rem; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="min-h-screen md:flex">
+    <div class="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 shadow-sm md:hidden">
+      <div>
+        <div class="text-lg font-semibold">Al Badr IMS</div>
+        <div class="text-xs text-slate-500">{{ request.user.username }}</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <form action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input name="next" type="hidden" value="{{ request.get_full_path }}">
+          <input name="language" type="hidden" value="{% if LANGUAGE_CODE == 'ar' %}en{% else %}ar{% endif %}">
+          <button
+            class="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 bg-white text-xs font-semibold text-slate-800"
+            aria-label="{% trans 'Change language' %}"
+            title="{% trans 'Change language' %}"
+          >
+            {% if LANGUAGE_CODE == 'ar' %}EN{% else %}AR{% endif %}
+          </button>
+        </form>
+        <button
+          type="button"
+          id="sidebar-open"
+          class="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 bg-white text-slate-800"
+          aria-controls="app-sidebar"
+          aria-expanded="false"
+          aria-label="{% trans 'Open navigation' %}"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-slate-950/50 md:hidden"></div>
+
+    <aside
+      id="app-sidebar"
+      class="fixed inset-y-0 {% if LANGUAGE_CODE == 'ar' %}right-0 translate-x-full{% else %}left-0 -translate-x-full{% endif %} z-50 w-72 bg-slate-950 text-white transition-transform duration-200 md:static md:z-auto md:w-64 md:translate-x-0"
+    >
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 px-5 py-4">
+        <div>
+          <div class="text-xl font-semibold">Al Badr IMS</div>
+          <div class="text-xs text-slate-400">{{ request.user.username }}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <form action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+            <input name="language" type="hidden" value="{% if LANGUAGE_CODE == 'ar' %}en{% else %}ar{% endif %}">
+            <button
+              class="inline-flex h-9 w-9 items-center justify-center rounded bg-slate-800 text-xs font-semibold text-white hover:bg-slate-700"
+              aria-label="{% trans 'Change language' %}"
+              title="{% trans 'Change language' %}"
+            >
+              {% if LANGUAGE_CODE == 'ar' %}EN{% else %}AR{% endif %}
+            </button>
+          </form>
+          <button
+            type="button"
+            id="sidebar-close"
+            class="inline-flex h-9 w-9 items-center justify-center rounded bg-slate-800 text-white md:hidden"
+            aria-label="{% trans 'Close navigation' %}"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="max-h-[calc(100vh-76px)] space-y-1 overflow-y-auto p-3 text-sm">
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'dashboard' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'dashboard' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>{% trans "Dashboard" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'product_list' or current_url == 'product_create' or current_url == 'product_edit' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'product_list' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>{% trans "Products" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'partner_list' or current_url == 'partner_create' or current_url == 'partner_edit' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'partner_list' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>{% trans "Partners" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'purchase_list' or current_url == 'purchase_create' or current_url == 'purchase_detail' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'purchase_list' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span>{% trans "Purchases" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'sale_list' or current_url == 'sale_create' or current_url == 'sale_detail' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'sale_list' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span>{% trans "Sales" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'customer_payments' or current_url == 'customer_payment_create' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'customer_payments' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>{% trans "Customer Payments" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'customer_debts' or current_url == 'customer_debt_create' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'customer_debts' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 10v2m8-6a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+          <span>{% trans "Customer Debts" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'supplier_payments' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'supplier_payments' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>{% trans "Supplier Payments" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'money_account_list' or current_url == 'money_account_create' or current_url == 'money_movements' or current_url == 'money_transfer' or current_url == 'money_adjustment' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'money_account_list' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+          <span>{% trans "Money Accounts" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'expense_list' or current_url == 'expense_create' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'expense_list' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+          <span>{% trans "Expenses" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'stock_movements' or current_url == 'stock_adjustment' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'stock_movements' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          <span>{% trans "Stock Movements" %}</span>
+        </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'debt_report' or current_url == 'stock_report' or current_url == 'lost_damaged_report' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'debt_report' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>{% trans "Debt Reports" %}</span>
+        </a>
+        {% if current_user_is_admin %}
+          <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'profit_report' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'profit_report' %}">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span>{% trans "Profit Report" %}</span>
+          </a>
+        {% endif %}
+
+        <form method="post" action="{% url 'logout' %}" class="pt-3">
+          {% csrf_token %}
+          <button class="flex w-full items-center gap-2 rounded bg-red-600 px-3 py-2 text-start font-medium text-white hover:bg-red-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+            <span>{% trans "Logout" %}</span>
+          </button>
+        </form>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-8">
+      {% if messages %}
+        <div class="mb-4 space-y-2">
+          {% for message in messages %}
+            <div class="rounded border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% else %}border-emerald-200 bg-emerald-50 text-emerald-800{% endif %}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      const openButton = document.getElementById('sidebar-open');
+      const closeButton = document.getElementById('sidebar-close');
+      const isArabic = document.documentElement.lang === 'ar';
+      const closedClass = isArabic ? 'translate-x-full' : '-translate-x-full';
+
+      function openSidebar() {
+        sidebar.classList.remove(closedClass);
+        overlay.classList.remove('hidden');
+        openButton.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeSidebar() {
+        sidebar.classList.add(closedClass);
+        overlay.classList.add('hidden');
+        openButton.setAttribute('aria-expanded', 'false');
+      }
+
+      openButton.addEventListener('click', openSidebar);
+      closeButton.addEventListener('click', closeSidebar);
+      overlay.addEventListener('click', closeSidebar);
+      sidebar.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeSidebar));
+    })();
+  </script>
+</body>
+</html>
+{% endwith %}
