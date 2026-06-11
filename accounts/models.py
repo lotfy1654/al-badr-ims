@@ -22,7 +22,9 @@ class UserProfile(models.Model):
 
 
 @receiver(post_save, sender=settings.AUTH_USER_MODEL)
-def create_user_profile(sender, instance, created, **kwargs):
+def create_user_profile(sender, instance, created, raw=False, **kwargs):
+    if raw:
+        return
     if created:
         role = UserProfile.Role.ADMIN if instance.is_superuser else UserProfile.Role.EMPLOYEE
         UserProfile.objects.create(user=instance, role=role)

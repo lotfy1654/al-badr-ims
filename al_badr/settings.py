@@ -14,51 +14,60 @@ import os
 from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
 
-from decouple import Csv, config
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def env_bool(name, default=False):
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.lower() in {'1', 'true', 'yes', 'on'}
+
+
+def env_csv(name, default=''):
+    value = os.getenv(name, default)
+    return [item.strip() for item in value.split(',') if item.strip()]
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config(
+SECRET_KEY = os.getenv(
     'SECRET_KEY',
-    default='django-insecure-&dk-drf$+axrp9zo&^9_-n-n26fz%1fh&l+^^x+(sh*pcq5b!0',
+    'django-insecure-&dk-drf$+axrp9zo&^9_-n-n26fz%1fh&l+^^x+(sh*pcq5b!0',
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default=True, cast=bool)
+DEBUG = env_bool('DEBUG', default=True)
 
-ALLOWED_HOSTS = config(
+ALLOWED_HOSTS = env_csv(
     'ALLOWED_HOSTS',
     default='localhost,127.0.0.1,.vercel.app',
-    cast=Csv(),
 )
 
-CSRF_TRUSTED_ORIGINS = config(
+CSRF_TRUSTED_ORIGINS = env_csv(
     'CSRF_TRUSTED_ORIGINS',
     default='https://*.vercel.app',
-    cast=Csv(),
 )
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=not DEBUG, cast=bool)
-SESSION_COOKIE_SECURE = config('SESSION_COOKIE_SECURE', default=not DEBUG, cast=bool)
-CSRF_COOKIE_SECURE = config('CSRF_COOKIE_SECURE', default=not DEBUG, cast=bool)
-SECURE_HSTS_SECONDS = config(
-    'SECURE_HSTS_SECONDS',
-    default=31536000 if not DEBUG else 0,
-    cast=int,
+SECURE_SSL_REDIRECT = env_bool('SECURE_SSL_REDIRECT', default=not DEBUG)
+SESSION_COOKIE_SECURE = env_bool('SESSION_COOKIE_SECURE', default=not DEBUG)
+CSRF_COOKIE_SECURE = env_bool('CSRF_COOKIE_SECURE', default=not DEBUG)
+SECURE_HSTS_SECONDS = int(
+    os.getenv('SECURE_HSTS_SECONDS', 31536000 if not DEBUG else 0)
 )
-SECURE_HSTS_INCLUDE_SUBDOMAINS = config(
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool(
     'SECURE_HSTS_INCLUDE_SUBDOMAINS',
     default=not DEBUG,
-    cast=bool,
 )
-SECURE_HSTS_PRELOAD = config('SECURE_HSTS_PRELOAD', default=not DEBUG, cast=bool)
+SECURE_HSTS_PRELOAD = env_bool('SECURE_HSTS_PRELOAD', default=not DEBUG)
 
 
 # Application definition
@@ -133,10 +142,22 @@ def database_from_url(database_url):
     }
 
 
-DATABASE_URL = config('DATABASE_URL', default='')
+DATABASE_URL = os.getenv('DATABASE_URL', '')
+tmpPostgres = urlparse(DATABASE_URL) if DATABASE_URL else None
+USE_SQLITE = env_bool('USE_SQLITE', default=False)
 
-if DATABASE_URL:
-    DATABASES = {'default': database_from_url(DATABASE_URL)}
+if DATABASE_URL and not USE_SQLITE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': tmpPostgres.path.replace('/', ''),
+            'USER': tmpPostgres.username,
+            'PASSWORD': tmpPostgres.password,
+            'HOST': tmpPostgres.hostname,
+            'PORT': tmpPostgres.port or 5432,
+            'OPTIONS': dict(parse_qsl(tmpPostgres.query)),
+        }
+    }
 elif os.environ.get('DB_NAME'):
     DATABASES = {
         'default': {
