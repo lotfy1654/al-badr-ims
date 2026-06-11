@@ -20,7 +20,12 @@ MARGIN = 1.4 * cm
 
 
 def _register_fonts():
+    base_dir = Path(__file__).resolve().parent.parent
     font_candidates = [
+        (
+            base_dir / 'static' / 'fonts' / 'Amiri-Regular.ttf',
+            base_dir / 'static' / 'fonts' / 'Amiri-Bold.ttf',
+        ),
         (Path('C:/Windows/Fonts/arial.ttf'), Path('C:/Windows/Fonts/arialbd.ttf')),
         (Path('C:/Windows/Fonts/tahoma.ttf'), Path('C:/Windows/Fonts/tahomabd.ttf')),
     ]
@@ -72,17 +77,25 @@ def _new_page(pdf):
 
 def _draw_header(pdf):
     from django.conf import settings
-    # Top decorative bar
+
     pdf.setFillColor(colors.HexColor('#063970'))
     pdf.rect(0, PAGE_HEIGHT - 0.5 * cm, PAGE_WIDTH, 0.5 * cm, fill=True, stroke=False)
 
     logo_path = Path(settings.BASE_DIR) / 'static' / 'img' / 'logo.jpg'
     if logo_path.exists():
-        pdf.drawImage(str(logo_path), MARGIN, PAGE_HEIGHT - 4.0 * cm, width=3.5 * cm, height=3.5 * cm, preserveAspectRatio=True, mask='auto')
-    
+        pdf.drawImage(
+            str(logo_path),
+            MARGIN,
+            PAGE_HEIGHT - 4.0 * cm,
+            width=3.5 * cm,
+            height=3.5 * cm,
+            preserveAspectRatio=True,
+            mask='auto',
+        )
+
     _right_text(pdf, PAGE_WIDTH - MARGIN, PAGE_HEIGHT - 1.8 * cm, 'شركة البدر للكيماويات', 24, True, colors.HexColor('#063970'))
     _right_text(pdf, PAGE_WIDTH - MARGIN, PAGE_HEIGHT - 2.5 * cm, 'Al-Badr Chemicals', 14, False, colors.HexColor('#38bdf8'))
-    
+
     pdf.setFillColor(colors.HexColor('#063970'))
     pdf.roundRect(PAGE_WIDTH - MARGIN - 5.0 * cm, PAGE_HEIGHT - 3.8 * cm, 5.0 * cm, 1.0 * cm, 4, fill=True, stroke=False)
     _center_text(pdf, PAGE_WIDTH - MARGIN - 2.5 * cm, PAGE_HEIGHT - 3.45 * cm, 'عرض سعر / فاتورة', 14, True, colors.white)
@@ -116,7 +129,7 @@ def _draw_info(pdf, invoice, invoice_type):
         pdf,
         PAGE_WIDTH - MARGIN,
         y,
-        'نود أن نشكركم على ثقتكم الغالية، ويسعدنا أن نحيطكم علمًا ببيانات الأصناف المطلوبة:',
+        'نود أن نشكركم على ثقتكم الغالية، ويسعدنا أن نحيطكم علماً ببيانات الأصناف المطلوبة:',
         11,
         False,
         colors.HexColor('#334155'),
@@ -191,18 +204,18 @@ def _draw_totals(pdf, invoice, y, invoice_type):
         ('حالة الدفع', invoice.get_payment_status_display()),
         ('الإجمالي النهائي', invoice.total_amount),
     ])
-    
+
     box_width = 8.5 * cm
     box_x = right - box_width
     row_h = 0.7 * cm
     box_height = len(lines) * row_h + 0.3 * cm
-    
+
     pdf.setFillColor(colors.HexColor('#f0f9ff'))
     pdf.setStrokeColor(colors.HexColor('#38bdf8'))
     pdf.setLineWidth(1.5)
     pdf.roundRect(box_x, y - box_height, box_width, box_height, 6, fill=True, stroke=True)
     pdf.setStrokeColor(colors.black)
-    
+
     yy = y - 0.65 * cm
     for label, value in lines:
         is_total = label == 'الإجمالي النهائي'
@@ -210,14 +223,15 @@ def _draw_totals(pdf, invoice, y, invoice_type):
             pdf.setStrokeColor(colors.HexColor('#38bdf8'))
             pdf.setLineWidth(1)
             pdf.line(box_x, yy + 0.5 * cm, right, yy + 0.5 * cm)
-            
+
             _right_text(pdf, right - 0.3 * cm, yy + 0.05 * cm, label, 12, True, colors.HexColor('#063970'))
             _right_text(pdf, box_x + 3.0 * cm, yy + 0.05 * cm, str(value), 12, True, colors.HexColor('#063970'))
         else:
-            _right_text(pdf, right - 0.3 * cm, yy, label, 10, label == 'المتبقي', colors.HexColor('#063970'))
-            _right_text(pdf, box_x + 3.0 * cm, yy, str(value), 10, label == 'المتبقي', colors.HexColor('#334155'))
+            is_remaining = label == 'المتبقي'
+            _right_text(pdf, right - 0.3 * cm, yy, label, 10, is_remaining, colors.HexColor('#063970'))
+            _right_text(pdf, box_x + 3.0 * cm, yy, str(value), 10, is_remaining, colors.HexColor('#334155'))
         yy -= row_h
-        
+
     return y - box_height - 0.8 * cm
 
 
