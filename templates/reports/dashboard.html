@@ -6,7 +6,7 @@
   <div class="text-sm font-medium text-emerald-700">{% trans "Total Business Value" %}</div>
   <div class="mt-1 text-3xl font-semibold text-emerald-950">{{ total_business_value }}</div>
   <div class="mt-2 text-sm text-emerald-800">
-    {% trans "Stock Value" %}: {{ stock_value }} · {% trans "Total Money" %}: {{ total_money }} · {% trans "Customer Debts" %}: {{ customer_debts }}
+    {% trans "Stock Value" %}: {{ stock_value }} + {% trans "Total Money" %}: {{ total_money }} + {% trans "Customer Debts" %}: {{ customer_debts }} - {% trans "Supplier Debts" %}: {{ supplier_debts }}
   </div>
 </div>
 <div class="grid gap-4 md:grid-cols-4">

@@ -10,10 +10,11 @@ from purchases.models import PurchaseInvoice
 
 
 class DashboardTotalsTests(TestCase):
-    def test_dashboard_total_business_value_combines_stock_money_and_customer_debts(self):
+    def test_dashboard_total_business_value_subtracts_supplier_debts(self):
         User = get_user_model()
         user = User.objects.create_user(username='employee', password='pass')
         customer = Partner.objects.create(name='Customer', type=Partner.PartnerType.CUSTOMER)
+        supplier = Partner.objects.create(name='Supplier', type=Partner.PartnerType.SUPPLIER)
         Product.objects.create(
             name='Chlorine',
             unit=Product.Unit.KG,
@@ -33,6 +34,12 @@ class DashboardTotalsTests(TestCase):
             reason='Old balance',
             created_by=user,
         )
+        PurchaseInvoice.objects.create(
+            supplier=supplier,
+            created_by=user,
+            total_amount=30,
+            remaining_amount=30,
+        )
         self.client.force_login(user)
 
         response = self.client.get(reverse('dashboard'))
@@ -40,7 +47,8 @@ class DashboardTotalsTests(TestCase):
         self.assertEqual(response.context['stock_value'], 50)
         self.assertEqual(response.context['total_money'], 100)
         self.assertEqual(response.context['customer_debts'], 40)
-        self.assertEqual(response.context['total_business_value'], 190)
+        self.assertEqual(response.context['supplier_debts'], 30)
+        self.assertEqual(response.context['total_business_value'], 160)
         self.assertContains(response, 'Total Business Value')
 
     def test_dashboard_debts_are_visible_to_any_role(self):

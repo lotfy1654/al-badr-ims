@@ -50,7 +50,7 @@ def dashboard(request):
         'money_accounts': MoneyAccount.objects.all(),
         'total_money': total_money,
         'stock_value': stock_value,
-        'total_business_value': stock_value + total_money + customer_debts,
+        'total_business_value': stock_value + total_money + customer_debts - supplier_debts,
     }
     context['low_stock'] = [p for p in Product.objects.all() if p.current_stock <= p.minimum_stock]
     return render(request, 'reports/dashboard.html', context)
