@@ -1,5 +1,6 @@
 ﻿from io import BytesIO
 from pathlib import Path
+from urllib.parse import quote
 
 from django.http import HttpResponse
 from django.utils import timezone
@@ -23,16 +24,16 @@ def _register_fonts():
     base_dir = Path(__file__).resolve().parent.parent
     font_candidates = [
         (
+            base_dir / 'static' / 'fonts' / 'Amiri-Regular.ttf',
+            base_dir / 'static' / 'fonts' / 'Amiri-Bold.ttf',
+        ),
+        (
             base_dir / 'static' / 'fonts' / 'Cairo-Regular.ttf',
             base_dir / 'static' / 'fonts' / 'Cairo-Bold.ttf',
         ),
         (
             base_dir / 'static' / 'fonts' / 'Cairo-Regular.ttf',
             base_dir / 'static' / 'fonts' / 'Cairo-SemiBold.ttf',
-        ),
-        (
-            base_dir / 'static' / 'fonts' / 'Amiri-Regular.ttf',
-            base_dir / 'static' / 'fonts' / 'Amiri-Bold.ttf',
         ),
         (Path('C:/Windows/Fonts/arial.ttf'), Path('C:/Windows/Fonts/arialbd.ttf')),
         (Path('C:/Windows/Fonts/tahoma.ttf'), Path('C:/Windows/Fonts/tahomabd.ttf')),
@@ -275,6 +276,11 @@ def build_invoice_pdf(invoice, invoice_type):
 
 def pdf_response(content, filename):
     response = HttpResponse(content, content_type='application/pdf')
-    response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    ascii_filename = ''.join(char if ord(char) < 128 else '-' for char in filename)
+    ascii_filename = ascii_filename.replace(' ', '-').strip('-') or 'download.pdf'
+    response['Content-Disposition'] = (
+        f'attachment; filename="{ascii_filename}"; '
+        f"filename*=UTF-8''{quote(filename)}"
+    )
     return response
 

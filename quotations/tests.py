@@ -66,5 +66,6 @@ class QuotationTests(TestCase):
         response = self.client.get(reverse('quotation_pdf', args=[quotation.pk]))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response['Content-Type'], 'application/pdf')
-        self.assertIn('quotation-', response['Content-Disposition'])
+        self.assertIn("filename*=UTF-8''", response['Content-Disposition'])
+        self.assertIn('%D8%B9%D8%B1%D8%B6', response['Content-Disposition'])
         self.assertTrue(response.content.startswith(b'%PDF'))

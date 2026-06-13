@@ -57,7 +57,7 @@ def quotation_pdf(request, pk):
         pk=pk,
     )
     content = build_invoice_pdf(quotation, 'quote')
-    return pdf_response(content, f'quotation-{quotation.pk}.pdf')
+    return pdf_response(content, f'عرض-سعر-{quotation.pk}.pdf')
 
 
 @login_required

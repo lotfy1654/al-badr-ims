@@ -107,7 +107,7 @@ def purchase_pdf(request, pk):
         is_deleted=False,
     )
     content = build_invoice_pdf(invoice, 'purchase')
-    return pdf_response(content, f'purchase-invoice-{invoice.pk}.pdf')
+    return pdf_response(content, f'فاتورة-شراء-{invoice.pk}.pdf')
 
 
 @login_required

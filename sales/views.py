@@ -129,7 +129,7 @@ def sale_pdf(request, pk):
         is_deleted=False,
     )
     content = build_invoice_pdf(invoice, 'sale')
-    return pdf_response(content, f'sale-invoice-{invoice.pk}.pdf')
+    return pdf_response(content, f'فاتورة-بيع-{invoice.pk}.pdf')
 
 
 @login_required

@@ -78,6 +78,33 @@ msgstr "إضافة شراء"
 msgid "Add Purchase Invoice"
 msgstr "إضافة فاتورة شراء"
 
+msgid "Quotations"
+msgstr "عروض الأسعار"
+
+msgid "Quotation"
+msgstr "عرض سعر"
+
+msgid "Add Quotation"
+msgstr "إضافة عرض سعر"
+
+msgid "Edit Quotation"
+msgstr "تعديل عرض السعر"
+
+msgid "Save Quotation"
+msgstr "حفظ عرض السعر"
+
+msgid "Quotation created."
+msgstr "تم إنشاء عرض السعر."
+
+msgid "Quotation updated."
+msgstr "تم تحديث عرض السعر."
+
+msgid "No quotations yet."
+msgstr "لا توجد عروض أسعار بعد."
+
+msgid "PDF"
+msgstr "PDF"
+
 msgid "Purchase Invoice"
 msgstr "فاتورة شراء"
 

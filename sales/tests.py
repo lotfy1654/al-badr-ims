@@ -79,7 +79,8 @@ class SaleInvoiceAdminTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response['Content-Type'], 'application/pdf')
-        self.assertIn('sale-invoice', response['Content-Disposition'])
+        self.assertIn("filename*=UTF-8''", response['Content-Disposition'])
+        self.assertIn('%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9', response['Content-Disposition'])
         self.assertTrue(response.content.startswith(b'%PDF'))
 
     def test_sale_invoice_pdf_shows_customer_delivery_fee_only(self):
