@@ -2,11 +2,38 @@
 {% load i18n %}
 {% block content %}
 <h1 class="mb-6 text-2xl font-semibold">{% trans "Dashboard" %}</h1>
-<div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-5">
-  <div class="text-sm font-medium text-emerald-700">{% trans "Total Business Value" %}</div>
-  <div class="mt-1 text-3xl font-semibold text-emerald-950">{{ total_business_value }}</div>
-  <div class="mt-2 text-sm text-emerald-800">
-    {% trans "Stock Value" %}: {{ stock_value }} + {% trans "Total Money" %}: {{ total_money }} + {% trans "Customer Debts" %}: {{ customer_debts }} - {% trans "Supplier Debts" %}: {{ supplier_debts }}
+<div class="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="flex flex-col gap-4 border-b border-slate-100 bg-slate-950 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-3">
+      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 10v2m8-6a8 8 0 11-16 0 8 8 0 0116 0z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-sm font-medium text-slate-300">{% trans "Total Business Value" %}</div>
+        <div class="text-xs text-slate-400">{% trans "Stock Value" %} + {% trans "Total Money" %} + {% trans "Customer Debts" %} - {% trans "Supplier Debts" %}</div>
+      </div>
+    </div>
+    <div class="text-3xl font-semibold tracking-tight text-white" dir="ltr">{{ total_business_value }}</div>
+  </div>
+  <div class="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-lg border border-emerald-100 bg-emerald-50 p-3">
+      <div class="text-xs font-medium text-emerald-700">{% trans "Stock Value" %}</div>
+      <div class="mt-1 text-lg font-semibold text-emerald-950">{{ stock_value }}</div>
+    </div>
+    <div class="rounded-lg border border-sky-100 bg-sky-50 p-3">
+      <div class="text-xs font-medium text-sky-700">{% trans "Total Money" %}</div>
+      <div class="mt-1 text-lg font-semibold text-sky-950">{{ total_money }}</div>
+    </div>
+    <div class="rounded-lg border border-amber-100 bg-amber-50 p-3">
+      <div class="text-xs font-medium text-amber-700">{% trans "Customer Debts" %}</div>
+      <div class="mt-1 text-lg font-semibold text-amber-950">{{ customer_debts }}</div>
+    </div>
+    <div class="rounded-lg border border-red-100 bg-red-50 p-3">
+      <div class="text-xs font-medium text-red-700">{% trans "Supplier Debts" %}</div>
+      <div class="mt-1 text-lg font-semibold text-red-700">-{{ supplier_debts }}</div>
+    </div>
   </div>
 </div>
 <div class="grid gap-4 md:grid-cols-4">

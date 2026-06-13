@@ -1,4 +1,4 @@
-from io import BytesIO
+﻿from io import BytesIO
 from pathlib import Path
 
 from django.http import HttpResponse
@@ -22,6 +22,14 @@ MARGIN = 1.4 * cm
 def _register_fonts():
     base_dir = Path(__file__).resolve().parent.parent
     font_candidates = [
+        (
+            base_dir / 'static' / 'fonts' / 'Cairo-Regular.ttf',
+            base_dir / 'static' / 'fonts' / 'Cairo-Bold.ttf',
+        ),
+        (
+            base_dir / 'static' / 'fonts' / 'Cairo-Regular.ttf',
+            base_dir / 'static' / 'fonts' / 'Cairo-SemiBold.ttf',
+        ),
         (
             base_dir / 'static' / 'fonts' / 'Amiri-Regular.ttf',
             base_dir / 'static' / 'fonts' / 'Amiri-Bold.ttf',
@@ -69,13 +77,13 @@ def _line(pdf, y, color=colors.HexColor('#d1d5db')):
     pdf.setStrokeColor(colors.black)
 
 
-def _new_page(pdf):
+def _new_page(pdf, document_title='فاتورة'):
     pdf.showPage()
-    _draw_header(pdf)
+    _draw_header(pdf, document_title)
     return PAGE_HEIGHT - 5.0 * cm
 
 
-def _draw_header(pdf):
+def _draw_header(pdf, document_title='فاتورة'):
     from django.conf import settings
 
     pdf.setFillColor(colors.HexColor('#063970'))
@@ -98,7 +106,7 @@ def _draw_header(pdf):
 
     pdf.setFillColor(colors.HexColor('#063970'))
     pdf.roundRect(PAGE_WIDTH - MARGIN - 5.0 * cm, PAGE_HEIGHT - 3.8 * cm, 5.0 * cm, 1.0 * cm, 4, fill=True, stroke=False)
-    _center_text(pdf, PAGE_WIDTH - MARGIN - 2.5 * cm, PAGE_HEIGHT - 3.45 * cm, 'عرض سعر / فاتورة', 14, True, colors.white)
+    _center_text(pdf, PAGE_WIDTH - MARGIN - 2.5 * cm, PAGE_HEIGHT - 3.45 * cm, document_title, 14, True, colors.white)
 
     pdf.setStrokeColor(colors.HexColor('#38bdf8'))
     pdf.setLineWidth(2)
@@ -109,9 +117,18 @@ def _draw_header(pdf):
 
 def _draw_info(pdf, invoice, invoice_type):
     y = PAGE_HEIGHT - 4.3 * cm
-    partner = invoice.customer if invoice_type == 'sale' else invoice.supplier
-    partner_label = 'بيانات العميل' if invoice_type == 'sale' else 'بيانات المورد'
-    title = 'فاتورة بيع' if invoice_type == 'sale' else 'فاتورة شراء'
+    if invoice_type in {'sale', 'quote'}:
+        partner = invoice.customer
+        partner_label = 'بيانات العميل'
+    else:
+        partner = invoice.supplier
+        partner_label = 'بيانات المورد'
+    if invoice_type == 'quote':
+        title = 'عرض سعر'
+    elif invoice_type == 'sale':
+        title = 'فاتورة بيع'
+    else:
+        title = 'فاتورة شراء'
     created_at = timezone.localtime(invoice.created_at)
 
     y -= 0.65 * cm
@@ -157,13 +174,13 @@ def _draw_table_header(pdf, y):
     return y - 0.8 * cm
 
 
-def _draw_items(pdf, invoice, y):
+def _draw_items(pdf, invoice, y, document_title='فاتورة'):
     y = _draw_table_header(pdf, y)
     row_height = 0.75 * cm
     widths = [1.0 * cm, 5.0 * cm, 3.2 * cm, 2.5 * cm, 3.0 * cm, 3.2 * cm]
     for index, item in enumerate(invoice.items.select_related('product'), start=1):
         if y < 4.5 * cm:
-            y = _new_page(pdf)
+            y = _new_page(pdf, document_title)
             y = _draw_table_header(pdf, y)
         pdf.setFillColor(colors.white if index % 2 else colors.HexColor('#f8fafc'))
         pdf.rect(MARGIN, y - row_height, PAGE_WIDTH - 2 * MARGIN, row_height, fill=True, stroke=False)
@@ -188,22 +205,24 @@ def _draw_items(pdf, invoice, y):
 
 def _draw_totals(pdf, invoice, y, invoice_type):
     if y < 4.5 * cm:
-        y = _new_page(pdf)
+        y = _new_page(pdf, 'عرض سعر' if invoice_type == 'quote' else 'فاتورة')
     right = PAGE_WIDTH - MARGIN
     lines = [('الإجمالي قبل التوصيل', invoice.subtotal)]
     if invoice_type == 'sale':
-        lines.extend([
-            ('فلوس التوصيل على العميل', invoice.delivery_fee),
-            ('تكلفة التوصيل الفعلية', invoice.delivery_cost),
-        ])
+        lines.append(('تكلفة التوصيل', invoice.delivery_fee))
+    elif invoice_type == 'quote':
+        lines.append(('تكلفة التوصيل', invoice.delivery_fee))
     else:
         lines.append(('مصاريف التوصيل', invoice.delivery_fee))
-    lines.extend([
-        ('المدفوع', invoice.paid_amount),
-        ('المتبقي', invoice.remaining_amount),
-        ('حالة الدفع', invoice.get_payment_status_display()),
-        ('الإجمالي النهائي', invoice.total_amount),
-    ])
+    if invoice_type == 'quote':
+        lines.append(('الإجمالي النهائي', invoice.total_amount))
+    else:
+        lines.extend([
+            ('المدفوع', invoice.paid_amount),
+            ('المتبقي', invoice.remaining_amount),
+            ('حالة الدفع', invoice.get_payment_status_display()),
+            ('الإجمالي النهائي', invoice.total_amount),
+        ])
 
     box_width = 8.5 * cm
     box_x = right - box_width
@@ -239,11 +258,13 @@ def build_invoice_pdf(invoice, invoice_type):
     buffer = BytesIO()
     pdf = canvas.Canvas(buffer, pagesize=A4)
     pdf.setTitle(f'{invoice_type}-invoice-{invoice.pk}')
-    _draw_header(pdf)
+    document_title = 'عرض سعر' if invoice_type == 'quote' else 'فاتورة'
+    _draw_header(pdf, document_title)
     y = _draw_info(pdf, invoice, invoice_type)
-    _right_text(pdf, PAGE_WIDTH - MARGIN, y, 'بيانات الفاتورة:', 12, True)
+    section_title = 'بيانات عرض السعر:' if invoice_type == 'quote' else 'بيانات الفاتورة:'
+    _right_text(pdf, PAGE_WIDTH - MARGIN, y, section_title, 12, True)
     y -= 0.45 * cm
-    y = _draw_items(pdf, invoice, y)
+    y = _draw_items(pdf, invoice, y, document_title)
     _draw_totals(pdf, invoice, y, invoice_type)
     _line(pdf, 1.6 * cm)
     _center_text(pdf, PAGE_WIDTH / 2, 1.05 * cm, 'شكراً لتعاملكم معنا', 10, True, colors.HexColor('#0f172a'))
@@ -256,3 +277,4 @@ def pdf_response(content, filename):
     response = HttpResponse(content, content_type='application/pdf')
     response['Content-Disposition'] = f'attachment; filename="{filename}"'
     return response
+

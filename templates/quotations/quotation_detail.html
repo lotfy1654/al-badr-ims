@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-semibold">{% trans "Quotation" %} #{{ quotation.pk }}</h1>
+  <div class="flex flex-wrap gap-2">
+    <a href="{% url 'quotation_pdf' quotation.pk %}" class="inline-flex items-center gap-2 rounded bg-slate-950 px-4 py-2 text-sm font-medium text-white">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <path d="M7 10l5 5 5-5"></path>
+        <path d="M12 15V3"></path>
+      </svg>
+      <span>{% trans "Download PDF" %}</span>
+    </a>
+    <a href="{% url 'quotation_edit' quotation.pk %}" class="rounded border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700">{% trans "Edit" %}</a>
+  </div>
+</div>
+
+<div class="mb-6 grid gap-4 md:grid-cols-4">
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Customer" %}</div><div class="font-semibold">{{ quotation.customer.name }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Delivery Fee" %}</div><div class="font-semibold">{{ quotation.delivery_fee }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "Total" %}</div><div class="font-semibold">{{ quotation.total_amount }}</div></div>
+  <div class="rounded-lg border bg-white p-4"><div class="text-sm text-slate-500">{% trans "User" %}</div><div class="font-semibold">{{ quotation.created_by.username }}</div></div>
+</div>
+
+<div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+  <table class="min-w-full text-center text-sm">
+    <thead class="bg-slate-100"><tr><th class="p-3">{% trans "Product" %}</th><th class="p-3">{% trans "Qty" %}</th><th class="p-3">{% trans "Unit Price" %}</th><th class="p-3">{% trans "Total" %}</th></tr></thead>
+    <tbody>
+      {% for item in quotation.items.all %}
+        <tr class="border-t"><td class="p-3">{{ item.product.name }}</td><td class="p-3">{{ item.quantity }}</td><td class="p-3">{{ item.unit_price }}</td><td class="p-3">{{ item.total_price }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if quotation.notes %}
+  <div class="mt-6 rounded-lg border bg-white p-4">
+    <div class="mb-2 text-sm font-medium text-slate-500">{% trans "Notes" %}</div>
+    <div>{{ quotation.notes|linebreaksbr }}</div>
+  </div>
+{% endif %}
+{% endblock %}

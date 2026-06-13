@@ -112,6 +112,10 @@
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           <span>{% trans "Sales" %}</span>
         </a>
+        <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'quotation_list' or current_url == 'quotation_create' or current_url == 'quotation_detail' or current_url == 'quotation_edit' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'quotation_list' %}">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.6a1 1 0 01.7.3l5.4 5.4a1 1 0 01.3.7V19a2 2 0 01-2 2z"/></svg>
+          <span>{% trans "Quotations" %}</span>
+        </a>
         <a class="flex items-center gap-2 rounded px-3 py-2 {% if current_url == 'customer_payments' or current_url == 'customer_payment_create' %}bg-emerald-500 text-slate-950 font-semibold{% else %}hover:bg-slate-800{% endif %}" href="{% url 'customer_payments' %}">
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span>{% trans "Customer Payments" %}</span>

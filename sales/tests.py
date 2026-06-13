@@ -1,10 +1,15 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from io import BytesIO
+
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
 
 from inventory.models import Product
 from money.models import MoneyAccount
 from partners.models import Partner
+from al_badr import pdf as invoice_pdf
 from sales.models import SaleInvoice
 
 
@@ -76,6 +81,44 @@ class SaleInvoiceAdminTests(TestCase):
         self.assertEqual(response['Content-Type'], 'application/pdf')
         self.assertIn('sale-invoice', response['Content-Disposition'])
         self.assertTrue(response.content.startswith(b'%PDF'))
+
+    def test_sale_invoice_pdf_shows_customer_delivery_fee_only(self):
+        invoice = self._create_sale()
+        captured = []
+        original_right_text = invoice_pdf._right_text
+
+        def capture_text(pdf, x, y, text, size=10, bold=False, color=None):
+            captured.append(str(text))
+
+        try:
+            invoice_pdf._right_text = capture_text
+            pdf = canvas.Canvas(BytesIO(), pagesize=A4)
+            invoice_pdf._draw_totals(pdf, invoice, 500, 'sale')
+        finally:
+            invoice_pdf._right_text = original_right_text
+
+        self.assertIn('تكلفة التوصيل', captured)
+        self.assertIn('10.00', captured)
+        self.assertNotIn('فلوس التوصيل على العميل', captured)
+        self.assertNotIn('تكلفة التوصيل الفعلية', captured)
+        self.assertNotIn('5.00', captured)
+
+    def test_invoice_pdf_header_uses_invoice_title_only(self):
+        captured = []
+        original_center_text = invoice_pdf._center_text
+
+        def capture_text(pdf, x, y, text, size=10, bold=False, color=None):
+            captured.append(str(text))
+
+        try:
+            invoice_pdf._center_text = capture_text
+            pdf = canvas.Canvas(BytesIO(), pagesize=A4)
+            invoice_pdf._draw_header(pdf)
+        finally:
+            invoice_pdf._center_text = original_center_text
+
+        self.assertIn('فاتورة', captured)
+        self.assertNotIn('عرض سعر / فاتورة', captured)
 
     def test_editing_sale_reuses_fresh_money_account_balance(self):
         invoice = self._create_sale()

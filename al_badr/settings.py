@@ -31,6 +31,11 @@ def env_bool(name, default=False):
 
 def env_csv(name, default=''):
     value = os.getenv(name, default)
+    if value is None:
+        value = default
+    value = value.strip().strip('"').strip("'")
+    if not value:
+        value = default
     return [item.strip() for item in value.split(',') if item.strip()]
 
 
@@ -85,6 +90,7 @@ INSTALLED_APPS = [
     'money',
     'purchases',
     'sales',
+    'quotations',
     'payments',
     'reports',
 ]
