@@ -17,14 +17,14 @@ Including another URLconf
 from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import include, path
-from django.views.generic import RedirectView
+from django.views.generic import TemplateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('i18n/', include('django.conf.urls.i18n')),
     path('login/', LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
-    path('', RedirectView.as_view(pattern_name='dashboard', permanent=False)),
+    path('', TemplateView.as_view(template_name='landing.html'), name='home'),
     path('dashboard/', include('reports.urls')),
     path('products/', include('inventory.urls')),
     path('stock/', include('inventory.stock_urls')),
